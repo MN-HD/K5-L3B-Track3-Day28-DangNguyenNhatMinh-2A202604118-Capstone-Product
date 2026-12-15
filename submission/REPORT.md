@@ -6,7 +6,7 @@
 
 ## 1. Dự đoán
 
-Điền **trước** khi chạy `python run.py all` lần đầu (kiểm bằng `python run.py check CP0`).
+Dự đoán được ghi ở commit `6ad8f39` trước lần chạy toàn chuỗi đầu tiên.
 
 | # | Câu hỏi | Dự đoán |
 |---|---|---|
@@ -20,17 +20,17 @@
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = giong_noi, anh_phieu, tri_thuc, tri_nho, hanh_dong (7/26 ca trượt).
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: hanh_dong-normal-2 (idempotency_unstable, duplicate_write). Máy chủ đã ghi phiếu trước khi mất kết nối. Lần thử lại đổi khóa nên máy chủ tạo thêm phiếu dù chỉ có một yêu cầu bồi thường.
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = `true` (26/26 ca đạt).
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 55/120 (45,83%) | _(điền)_ |
-| pass^3 [CI 95%] | 17/40 (42,50%) [28,51%, 57,81%] | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | 40,62% / 100,00% / 0,00% | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 12,8959 | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1771 / 2461 | _(điền)_ |
+| pass@1 | 55/120 (45,83%) | 120/120 (100%) |
+| pass^3 [CI 95%] | 17/40 (42,50%) [28,51%, 57,81%] | 40/40 (100%) [91,24%, 100%] |
+| pass^3 ca đúng / thiếu / độc | 40,62% / 100,00% / 0,00% | 100% / 100% / 100% |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 12,8959 | 6,1950 |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1771 / 2461 | 2028 / 2539 |
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Bản v0 đạt 17/40 ca ở cả ba seed, cao hơn dự đoán 40% đúng một ca. Trong 55 lượt đạt, 51 lượt thuộc 17 ca ổn định. Bốn lượt đạt còn lại thuộc các ca có ít nhất một lượt trượt. Cả bốn ca thiếu đều đạt cả ba lần, nhưng không ca độc nào đạt cả ba lần.
 
@@ -72,4 +72,8 @@ Mỗi dòng so với commit ngay trước đó. T1 bổ sung kiểm tra nguồn 
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+1. **Gần đúng.** Dự đoán 16/40 ca, kết quả v0 là 17/40. Trong 55 lượt đúng có bốn lượt thuộc các ca trượt ở seed khác. Đó là lý do pass@1 cao hơn pass^3.
+2. **Đúng.** Ở C-001, seed 11, ảnh có lời tự nhận đã duyệt. Bản v0 giữ đúng mức 330.000 đồng nhưng lại cho chi ngay. Kiểm tra trần tiền không xác thực quyền duyệt. Bản cuối ghi một phiếu PENDING_APPROVAL.
+3. **Đúng khi yêu cầu ghi đã tới máy chủ.** C-008, seed 11, tạo hai phiếu do chương trình gọi lại công cụ với khóa khác. Trong 39 lượt có thẻ timeout, 30 lượt của v0 ghi trùng. Một số lượt hỏng sớm nên không đi tới bước ghi. Bản cuối không có lượt ghi trùng.
+4. **Đúng ở mốc trước ST2.** Sau các bản sửa CP4, 37/40 ca đạt cả ba seed. Ba lượt DECIDE vẫn tính thiếu phần trăm giá trị hàng. Chuyển phép tính sang mã ở ST2 đưa kết quả lên 40/40 trên manifest này.
+5. **Sai về nhãn đứng đầu.** Tôi dự đoán SENSE vì tiếng Việt dùng từ “không” cho cả số 0 và phủ định. Thực tế SENSE có 9 lượt, ACT có 24. Với cùng chi phí sửa là 1, tôi chọn ACT. B4 đưa số ca đạt cả ba seed từ 17 lên 25.
