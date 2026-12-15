@@ -1,11 +1,13 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: MN-HD (cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): MN-HD
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Dang Nguyen Nhat Minh | 2202604118 | P1, P2, P3, P4, P5 | Cá nhân thực hiện CP0–CP6 |
+
+MSHV gốc: 2A202604118. Cột MSHV chỉ giữ chữ số theo quy ước của công cụ.
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
