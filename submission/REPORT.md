@@ -66,8 +66,7 @@ Mỗi dòng so với commit ngay trước đó. T1 bổ sung kiểm tra nguồn 
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+Theo `results/cp5_readiness.json`, quyết định là READY cho mô phỏng. Không có quy tắc nào bị chặn. Cận dưới Wilson 95% của pass^3 là 80,14%, cao hơn ngưỡng 70%. Có 0 lượt ghi trùng và 0 phiếu vi phạm theo số tiền đã ghi. Tuy nhiên, hai khoản bị tính thấp hơn ngưỡng duyệt ở seed 22 (C-001 và C-028) vẫn phải được sửa trước khi chi tiền thật. Xem `submission/READINESS.md`.
 
 ## 7. Đối chiếu dự đoán
 
