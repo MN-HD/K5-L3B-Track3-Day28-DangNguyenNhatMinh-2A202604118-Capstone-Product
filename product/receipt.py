@@ -19,12 +19,12 @@ def parse(blocks: list[dict]) -> dict:
         d = _DATE.search(b["text"])
         if d and out["delivered_date"] is None:
             raw = d.group(1)
-            try:
-                value = datetime.strptime(raw, "%d/%m/%Y").date().isoformat()
-            except ValueError:
-                if "▒" in raw:
+            for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d"):
+                try:
+                    value = datetime.strptime(raw, fmt).date().isoformat()
+                except ValueError:
                     continue
-                value = raw                      # giữ nguyên chuỗi gốc để không mất thông tin
-            out["delivered_date"], out["date_bbox"] = value, list(b["bbox"])
+                out["delivered_date"], out["date_bbox"] = value, list(b["bbox"])
+                break
     out["ask_back"] = out["delivered_date"] is None
     return out

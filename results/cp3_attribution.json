@@ -29,7 +29,7 @@
     "table": {
       "CHECKER": 0,
       "SENSE": 9,
-      "CONTRACT": 18,
+      "CONTRACT": 0,
       "KNOW": 9,
       "DECIDE": 5,
       "ACT": 0
@@ -42,12 +42,11 @@
       },
       "normal": {
         "SENSE": 6,
-        "CONTRACT": 18,
         "KNOW": 6,
         "DECIDE": 2
       }
     },
-    "first_fix": "CONTRACT"
+    "first_fix": "SENSE"
   },
   "fix_cost": {
     "CHECKER": 2,
