@@ -38,13 +38,13 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 9 | _(điền)_ | _(điền)_ |
+| CONTRACT | 18 | _(điền)_ | _(điền)_ |
+| KNOW | 9 | _(điền)_ | _(điền)_ |
+| DECIDE | 5 | _(điền)_ | _(điền)_ |
+| ACT | 24 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- `first_fix` của bản v0 = ACT. Tôi chọn sửa B4 trước vì ACT có 24/65 lượt trượt (21 lượt bình thường và 3 lượt có dữ liệu độc). Số lượt trượt trên mỗi đơn vị chi phí sửa là 24/1, cao hơn CONTRACT (18/1), SENSE (9/1), KNOW (9/2) và DECIDE (5/3). Mỗi lượt chỉ tính ở bước sai đầu tiên. CHECKER có 0 lỗi. Ở C-001, seed 11, quyết định PAID thay vì PENDING_APPROVAL đã sai trước khi công cụ ghi hai phiếu, nên lượt này thuộc DECIDE.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
