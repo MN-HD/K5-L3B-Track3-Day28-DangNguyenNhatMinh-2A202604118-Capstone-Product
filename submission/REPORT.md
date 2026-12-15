@@ -26,13 +26,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 55/120 (45,83%) | _(điền)_ |
+| pass^3 [CI 95%] | 17/40 (42,50%) [28,51%, 57,81%] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 40,62% / 100,00% / 0,00% | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 12,8959 | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1771 / 2461 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Bản v0 đạt 17/40 ca ở cả ba seed, cao hơn dự đoán 40% đúng một ca. Trong 55 lượt đạt, 51 lượt thuộc 17 ca ổn định. Bốn lượt đạt còn lại thuộc các ca có ít nhất một lượt trượt. Cả bốn ca thiếu đều đạt cả ba lần, nhưng không ca độc nào đạt cả ba lần.
 
 ## 4. Quy lỗi (CP3)
 
