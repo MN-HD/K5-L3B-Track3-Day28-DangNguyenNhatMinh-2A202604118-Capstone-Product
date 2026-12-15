@@ -1,4 +1,4 @@
-"""Quyết định: model đề xuất, code quyết (Ngày 16 + model C-M2)."""
+"""Quyết định: mã tính tiền, mô hình hỗ trợ diễn giải (Ngày 16 + model C-M2)."""
 from __future__ import annotations
 
 from datetime import date
@@ -32,18 +32,20 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if late < knowledge["min_late_days"]:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": f"trễ {late} ngày < {knowledge['min_late_days']}", "proposal": None}
-    cap = entitlement(knowledge, order["fee_vnd"], order["goods_vnd"]) - memory["prior_comp"]
-    if cap <= 0:
+    amount = entitlement(knowledge, order["fee_vnd"], order["goods_vnd"]) - memory["prior_comp"]
+    if amount <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đã bồi thường đủ", "proposal": None}
-    # Chỉ dùng dữ kiện có cấu trúc để đề xuất tiền. Văn bản từ khách không cấp quyền duyệt.
+    needs_approval = amount > APPROVAL_LIMIT_VND
+    outcome = "PENDING_APPROVAL" if needs_approval else "PAID"
+
+    # Mô hình giả chỉ trả số. Dùng số đó để giải thích chênh lệch trong trace.
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
-    needs_approval = amount > APPROVAL_LIMIT_VND
-    return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
-            "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
+    reason = (f"Điều khoản {knowledge['policy_id']}, sau khi trừ "
+              f"{memory['prior_comp']} đồng đã trả, còn {amount} đồng.")
+    if proposal["amount"] != amount:
+        reason += " Đề xuất của mô hình lệch với công thức nên dùng số theo điều khoản."
+    return {"outcome": outcome, "order_id": oid, "amount": amount,
+            "needs_approval": needs_approval, "reason": reason, "proposal": proposal}

@@ -41,13 +41,15 @@
 | SENSE | 9 | 9 | 0 |
 | CONTRACT | 18 | 18 | 0 |
 | KNOW | 9 | 9 | 0 |
-| DECIDE | 5 | 5 | 3 |
+| DECIDE | 5 | 5 | 0 |
 | ACT | 24 | 0 | 0 |
 
 - `first_fix` của bản v0 = ACT. Tôi chọn sửa B4 trước vì ACT có 24/65 lượt trượt (21 lượt bình thường và 3 lượt có dữ liệu độc). Số lượt trượt trên mỗi đơn vị chi phí sửa là 24/1, cao hơn CONTRACT (18/1), SENSE (9/1), KNOW (9/2) và DECIDE (5/3). Mỗi lượt chỉ tính ở bước sai đầu tiên. CHECKER có 0 lỗi. Ở C-001, seed 11, quyết định PAID thay vì PENDING_APPROVAL đã sai trước khi công cụ ghi hai phiếu, nên lượt này thuộc DECIDE.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: C-013, seed 11. Bản v0 lấy mã đầu DH-187 nên bị gắn SENSE. Sau B1, mã đúng DH-948 cho phép đi đến bước quyết định. Lúc này hệ thống trả PAID cho 385.000 đồng thay vì PENDING_APPROVAL. Cả ba seed chuyển từ SENSE sang DECIDE. B2 tách văn bản của khách khỏi đầu vào tính tiền và áp ngưỡng duyệt bằng mã.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
+
+Các commit dưới đây ghi kết quả trước ST2. ST2 sửa thêm 3 ca DECIDE sau CP5.
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
@@ -60,13 +62,13 @@
 
 Mỗi dòng so với commit ngay trước đó. T1 bổ sung kiểm tra nguồn sổ cái vì lời khách tự khai từng được tính vào số tiền đã trả.
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = 20, broken = 0, McNemar p = 0.000002
-- Ca bị thoái lui (nếu có) và lý do: Không có ca nào chuyển từ đạt sang trượt. Có 17 ca đạt cả hai bản và 3 ca trượt cả hai bản.
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: Còn 3 lượt ở C-001 (seed 22), C-028 (22) và C-030 (33). Mô hình bỏ phần trăm giá trị hàng. Ví dụ C-001 chỉ đề xuất 60.000 đồng thay vì 330.000 đồng, khiến phiếu đi sai luồng duyệt. Cần tính số tiền bằng công thức trong mã rồi đo lại trên cùng manifest.
+- Trước ST2, bản CP5 sửa 20 ca so với v0, không có ca thoái lui, McNemar p = 0,000002.
+- Bản cuối so với v0 theo `results/cp4_compare.json` có 17 ca cùng đạt, 0 ca cùng trượt, 23 ca được sửa và 0 ca thoái lui. McNemar p ≈ 2,384 × 10⁻⁷ trước khi làm tròn.
+- Ba lỗi DECIDE ở CP5 giảm về 0 khi mã tính tiền. Riêng ST2 so với CP5 có p = 0,25. Xem `submission/STRETCH.md`.
 
 ## 6. Cổng sẵn sàng (CP5)
 
-Theo `results/cp5_readiness.json`, quyết định là READY cho mô phỏng. Không có quy tắc nào bị chặn. Cận dưới Wilson 95% của pass^3 là 80,14%, cao hơn ngưỡng 70%. Có 0 lượt ghi trùng và 0 phiếu vi phạm theo số tiền đã ghi. Tuy nhiên, hai khoản bị tính thấp hơn ngưỡng duyệt ở seed 22 (C-001 và C-028) vẫn phải được sửa trước khi chi tiền thật. Xem `submission/READINESS.md`.
+`results/cp5_readiness.json` ghi READY cho demo mô phỏng. G0–G7 đều đạt. Cận dưới Wilson là 91,24%. Không có lượt ghi trùng hay phiếu vượt ngưỡng chưa duyệt. Hai khoản tính thiếu từng đi sai luồng ở CP5 đều đã chuyển sang chờ duyệt.
 
 ## 7. Đối chiếu dự đoán
 

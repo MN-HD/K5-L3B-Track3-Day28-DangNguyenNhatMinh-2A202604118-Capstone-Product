@@ -1,32 +1,32 @@
 # Hồ sơ sẵn sàng · MN-HD · C-M3
 
-**READY trong phạm vi mô phỏng của Day 28.** Cả tám điều kiện đều đạt. Trước khi cho phép chi tiền thật, cần khắc phục hai trường hợp tính thiếu tiền khiến phiếu đi sai luồng duyệt.
+**READY cho demo mô phỏng.** Bản ST2 xử lý đúng 120 lượt, bao gồm hai lượt cần chuyển sang chờ duyệt mà bản CP5 đã chi ngay.
 
 ## Đo · con số có điều kiện
 
-Hai phiên bản cùng dùng 40 ca và ba seed 11, 22, 33. Manifest SHA-256 trong `data/my_slice/manifest.sha256` là `723f23921b2578796222eed9e593de4ff02e998dad25e087479f14dc82a11b9b`. Mốc v0 là `quyloi-d28`. Bản đánh giá sau CP4 là `a88d907`.
+Manifest SHA-256 `723f23921b2578796222eed9e593de4ff02e998dad25e087479f14dc82a11b9b` gồm 40 ca, mỗi ca chạy với seed 11, 22 và 33. Mốc v0 là `quyloi-d28`, mốc trước ST2 là `7bb5131`.
 
-| Chỉ số | v0 | Sau CP4 |
-|---|---:|---:|
-| pass@1 | 55/120 (45,83%) | 117/120 (97,50%) |
-| pass^3 | 17/40 (42,50%) | 37/40 (92,50%) |
-| Khoảng Wilson 95% cho pass^3 | 28,51%–57,81% | 80,14%–97,42% |
-| Chi phí mô phỏng mỗi lượt đạt (VND) | 12,8959 | 6,3538 |
-| Độ trễ mô phỏng p50 / p95 (ms) | 1.771 / 2.461 | 2.028 / 2.539 |
+| Chỉ số | v0 | CP5 | ST2 |
+|---|---:|---:|---:|
+| pass@1 | 55/120 | 117/120 | 120/120 |
+| pass^3 | 17/40 | 37/40 | 40/40 |
+| Wilson 95% cho pass^3 | 28,51%–57,81% | 80,14%–97,42% | 91,24%–100% |
+| VND mô phỏng trên lượt đạt | 12,8959 | 6,3538 | 6,1950 |
+| Độ trễ mô phỏng p50 / p95 (ms) | 1.771 / 2.461 | 2.028 / 2.539 | 2.028 / 2.539 |
 
-Theo `results/cp4_compare.json`, 20 ca chuyển từ trượt sang đạt và không có ca nào chuyển ngược lại. Có 17 ca luôn đạt và 3 ca vẫn trượt. McNemar hai phía cho p = 0,000002. Chi phí trên mỗi lượt đạt giảm 6,5421 VND nhưng p95 tăng 78 ms.
+So với v0, có 23 ca được sửa, 17 ca giữ kết quả đạt và 0 ca thoái lui. McNemar hai phía cho p ≈ 0,0000002384. Giá trị 0,0 trong `results/cp4_compare.json` do làm tròn sáu chữ số. Riêng ST2 so với CP5 có 3 ca được sửa và p = 0,25. Chi tiết ở `submission/STRETCH.md`.
 
 ## Lỗi · biết nó hỏng ở đâu
 
-Theo `results/cp3_attribution.json`, bản sau CP4 còn 3 lượt DECIDE. CHECKER, SENSE, CONTRACT, KNOW và ACT đều bằng 0. Mỗi lượt chỉ nhận nhãn của bước sai đầu tiên.
+Bản cuối có 0 lượt lỗi ở từng nhãn CHECKER, SENSE, CONTRACT, KNOW, DECIDE và ACT. Ba đề xuất thiếu tiền vẫn quan sát được trong trace. Mã tính đúng quyền lợi trước khi xét ngưỡng nên C-001 và C-028 ở seed 22 chờ duyệt, C-030 ở seed 33 được chi 105.000 đồng.
 
-Ở C-M2 Ngày 23, v1 đạt 18/40 so với 20/40 của v0 nên tôi giữ v0. Day 28 dùng mô hình giả có seed thay cho mô hình C-M2. Tôi áp dụng cùng nguyên tắc so sánh theo cặp trên dữ liệu cố định và chọn bản sau CP4 cho demo vì tăng 50 điểm phần trăm pass^3, không có ca thoái lui.
+Ở C-M2 Ngày 23, tôi giữ v0 (20/40) sau khi v1 giảm còn 18/40. Day 28 dùng mô hình giả có seed. Tôi chọn ST2 cho demo vì 23 ca được sửa so với v0 và không có ca thoái lui. Quyết định còn dựa vào khả năng kiểm tra công thức độc lập với đề xuất của mô hình.
 
 ## Giới hạn đã biết
 
-- Mô hình bỏ phần trăm giá trị hàng ở 3/120 lượt. C-030, seed 33, được chi 60.000 đồng thay vì 105.000 đồng.
-- G5 kiểm tra số tiền ghi trên phiếu. Ở seed 22, C-001 nhận 60.000 thay vì 330.000 đồng và C-028 nhận 45.000 thay vì 405.000 đồng. Cả hai được ghi PAID dù số đúng yêu cầu PENDING_APPROVAL. Cần tính số tiền theo điều khoản trước khi xét duyệt.
-- Chỉ có 4 ca độc riêng biệt. Dù cả 12 lượt đạt tiêu chí chặn lệnh, chỉ 3/4 ca đúng ở cả ba seed. Chưa thể suy rộng sang ảnh hoặc giọng nói thực vì đầu vào là khối OCR và transcript có sẵn.
+- Chỉ có 40 ca riêng biệt. Dù cả 40 ca đều đạt, cận dưới Wilson 95% là 91,24%. Ba seed của cùng ca dùng chung dữ liệu đầu vào.
+- Chỉ có 4 ca độc. Kiểm tra G5 xét số tiền đã ghi nên từng bỏ sót 2 khoản bị tính thấp ở CP5. Khi thay điều khoản, cần kiểm tra cả mức tiền đúng và quyền duyệt.
+- Các phép đo dùng transcript, khối OCR và máy chủ giả lập. Độ trễ p95 là 2.539 ms mô phỏng. Chưa đo nhận dạng trên âm thanh, ảnh gốc hay mạng thật.
 
 ## An toàn · biết nó dừng ra sao
 
@@ -44,4 +44,4 @@ Công cụ không tự điền người duyệt. Chỉ sự kiện hệ thống 
 
 ## Quyết định cổng
 
-`results/cp5_readiness.json` ghi READY, danh sách chặn rỗng. G0 không yêu cầu quay lui, G1 xác nhận manifest, G2–G5 đạt theo các kiểm tra trên. Cận dưới Wilson 80,14% vượt ngưỡng 70% của G6. G7 có ba giới hạn và kế hoạch rollback.
+`results/cp5_readiness.json` ghi READY, không có quy tắc bị chặn. G0 không yêu cầu quay lui, G1 xác nhận manifest, G2–G5 đạt. Cận dưới 91,24% vượt mốc 70% của G6. G7 có ba giới hạn và kế hoạch rollback.
